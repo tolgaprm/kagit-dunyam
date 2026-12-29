@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f1e4;
+  --sheet: #fffaf0;
+  --ink: #33271f;
+  --muted: #6b584a;
+  --red: #a8301f;
+  --line: #dccbb2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1f1814;
+    --sheet: #2a211b;
+    --ink: #f2e6d5;
+    --muted: #c3ae99;
+    --red: #f49a85;
+    --line: #4d3e33;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+header, main, footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header { padding-top: 1rem; }
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a { display: inline-block; padding: 0.6rem 0; }
+
+main {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+footer { padding-top: 1rem; padding-bottom: 2.5rem; color: var(--muted); }
+
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1rem; color: var(--red); font-size: 1.8rem; }
+h2 { margin: 2.25rem 0 0.6rem; font-size: 1.3rem; }
+h3 { margin: 1.6rem 0 0.4rem; font-size: 1.08rem; }
+p, ul { margin: 0 0 1rem; }
+main ul { padding-left: 1.3rem; }
+li { margin-bottom: 0.4rem; }
+
+a { color: var(--red); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+
+table { width: 100%; margin: 0 0 1rem; border-collapse: collapse; }
+th, td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th { color: var(--muted); }
+
+@media (max-width: 34rem) {
+  table { font-size: 0.94rem; }
+  th, td { padding-right: 0.5rem; }
+}
+
+.landing section + section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.landing h2 { margin-top: 0; color: var(--red); font-size: 1.6rem; }
+.landing section ul { padding: 0; list-style: none; }
+.landing section a { display: inline-block; padding: 0.4rem 0; }
+
+@media print {
+  body { background: #fff; color: #000; }
+  main { border: 0; }
+  nav { display: none; }
+}
